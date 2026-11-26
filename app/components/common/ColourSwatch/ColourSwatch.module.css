@@ -63,3 +63,90 @@
 .closerToBlack .dragHandleContainer > svg {
   fill: white;
 }
+
+/* -= PHONES =- */
+/* The swatches stack as full-width rows: hex and name on the left, the
+   actions on the right, and the move buttons point up and down. Dragging
+   is off (it fights page scrolling on touch); the arrows reorder. */
+@media screen and (max-width: 600px) {
+  .swatch {
+    flex: 1 1 auto;
+    min-height: 7rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-columns: auto;
+    column-gap: 0.2rem;
+    align-items: center;
+    align-content: center;
+    padding: 0 1.2rem;
+  }
+
+  .colourHex {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+    font-size: 1.8rem;
+    margin: 0;
+  }
+
+  .humanReadableName {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    height: auto;
+    margin: 0.2rem 0 0 0;
+    font-size: 1.2rem;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .moveButtons,
+  .swatch > button {
+    grid-row: 1 / span 2;
+  }
+
+  .moveButtons {
+    display: flex;
+    gap: 0.2rem;
+  }
+
+  .moveButtons svg {
+    transform: rotate(90deg);
+  }
+
+  .dragHandleContainer {
+    display: none;
+  }
+
+  /* Centred over the page rather than inside a 7rem row */
+  .colourPickerContainer {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 2rem;
+  }
+
+  .colourPickerContainer > :global(.react-colorful) {
+    width: min(28rem, calc(100vw - 8rem));
+    height: min(28rem, calc(100vw - 8rem));
+  }
+
+  /* 16px or iOS zooms the page on focus */
+  .colourPickerContainer > input {
+    font-size: 1.6rem;
+    width: 10rem;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .swatch {
+    padding: 0 0.8rem;
+  }
+
+  .colourHex {
+    font-size: 1.5rem;
+  }
+}

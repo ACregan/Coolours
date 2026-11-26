@@ -70,3 +70,68 @@
   transform: translateX(1rem);
   z-index: 10;
 }
+
+.mobileLabel {
+  display: none;
+}
+
+/* Phones: the hover label would cover the next button, so the label is
+   kept for screen readers only */
+@media screen and (max-width: 600px) {
+  .swatchButton {
+    margin-bottom: 0;
+  }
+
+  .swatchButton > .textLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .desktopLabel {
+    display: none;
+  }
+
+  .mobileLabel {
+    display: inline;
+  }
+}
+
+/* Touch: no hover, so no sticky hover ring after a tap */
+@media (hover: none) {
+  .swatchButton.closerToWhite:hover {
+    border-color: rgba(0, 0, 0, 0);
+  }
+
+  .swatchButton.closerToBlack:hover {
+    border-color: rgba(255, 255, 255, 0);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .swatchButton {
+    height: 3.6rem;
+    width: 3.6rem;
+  }
+
+  .swatchButton > svg {
+    height: 2.4rem;
+    width: 2.4rem;
+  }
+}
+
+/* The narrowest phones: room for the hex code beside six buttons */
+@media screen and (max-width: 360px) {
+  .swatchButton {
+    height: 3.4rem;
+    width: 3.4rem;
+  }
+
+  .swatchButton > svg {
+    height: 2.2rem;
+    width: 2.2rem;
+  }
+}

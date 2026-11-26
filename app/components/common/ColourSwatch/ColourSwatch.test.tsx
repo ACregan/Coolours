@@ -171,7 +171,7 @@ describe("ColourSwatch", () => {
   describe("color picker", () => {
     it("opens the color picker when edit button is clicked", async () => {
       setup();
-      const editButton = screen.getByText("EDIT").parentElement!;
+      const editButton = screen.getByText("EDIT").closest("button")!;
       fireEvent.click(editButton);
       await waitFor(() => {
         expect(screen.getByTestId("hex-color-picker")).toBeInTheDocument();
@@ -217,21 +217,21 @@ describe("ColourSwatch", () => {
   describe("button actions", () => {
     it("calls moveSwatch left when left arrow is clicked", () => {
       setup();
-      const leftButton = screen.getByText("LEFT").parentElement!;
+      const leftButton = screen.getByText("LEFT").closest("button")!;
       fireEvent.click(leftButton);
       expect(defaultProps.moveSwatch).toHaveBeenCalledWith(1, "left");
     });
 
     it("calls moveSwatch right when right arrow is clicked", () => {
       setup();
-      const rightButton = screen.getByText("RIGHT").parentElement!;
+      const rightButton = screen.getByText("RIGHT").closest("button")!;
       fireEvent.click(rightButton);
       expect(defaultProps.moveSwatch).toHaveBeenCalledWith(1, "right");
     });
 
     it("calls toggleLockSwatch when lock button is clicked", () => {
       setup();
-      const lockButton = screen.getByText("LOCK: Off").parentElement!;
+      const lockButton = screen.getByText("LOCK: Off").closest("button")!;
       fireEvent.click(lockButton);
       expect(defaultProps.toggleLockSwatch).toHaveBeenCalledWith(1);
     });
@@ -250,14 +250,14 @@ describe("ColourSwatch", () => {
 
     it("calls removeSwatch when delete button is clicked", () => {
       setup();
-      const deleteButton = screen.getByText("DELETE").parentElement!;
+      const deleteButton = screen.getByText("DELETE").closest("button")!;
       fireEvent.click(deleteButton);
       expect(defaultProps.removeSwatch).toHaveBeenCalledWith(1);
     });
 
     it("disables delete button when disableDelete is true", () => {
       setup({ disableDelete: true });
-      const deleteButton = screen.getByText("DELETE").parentElement!;
+      const deleteButton = screen.getByText("DELETE").closest("button")!;
       expect(deleteButton).toBeDisabled();
     });
   });

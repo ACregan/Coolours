@@ -187,3 +187,23 @@
     transform: rotate(-360deg);
   }
 }
+
+/* Phones: fit the screen */
+@media screen and (max-width: 600px) {
+  .importModalContentContainer {
+    min-width: 0;
+  }
+
+  .importButtonsContainer {
+    gap: 1rem;
+  }
+
+  .importPreviewContainer {
+    height: 22rem;
+  }
+
+  .imagePreview {
+    max-width: 100%;
+    max-height: 21rem;
+  }
+}

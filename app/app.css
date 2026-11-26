@@ -179,3 +179,22 @@ label {
   margin-top: 0.3rem;
   display: inline-block;
 }
+
+/* -= TOUCH =- */
+/* No double-tap-to-zoom delay on controls: the palette is all buttons */
+button,
+a,
+input,
+label {
+  touch-action: manipulation;
+}
+
+/* Phones: 16px inputs, or iOS Safari zooms the page when one is focused.
+   Component classes that set a larger size still win. */
+@media screen and (max-width: 600px) {
+  input,
+  select,
+  textarea {
+    font-size: 1.6rem;
+  }
+}
