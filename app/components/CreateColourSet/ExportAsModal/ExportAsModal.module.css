@@ -29,3 +29,26 @@
   display: flex;
   justify-content: space-between;
 }
+
+/* Phones: fit the screen; long lines of code scroll inside their block */
+@media screen and (max-width: 600px) {
+  .exportModalContentContainer {
+    min-width: 0;
+  }
+
+  .exportButtonsContainer {
+    gap: 1rem;
+  }
+
+  .codeForExport {
+    min-width: 0;
+  }
+
+  .codeForExport > pre {
+    overflow-x: auto;
+  }
+
+  .codeForExport > pre > code {
+    font-size: 1.3rem;
+  }
+}

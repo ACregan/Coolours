@@ -90,3 +90,64 @@
 .swatchActionButton > span {
   font-size: 1rem;
 }
+
+/* -= PHONES =- */
+/* The name gets its own line and the five actions share the line below it,
+   icon over label. The swatch rows run edge to edge. */
+@media screen and (max-width: 600px) {
+  .createContainer {
+    padding: 0 0 2rem 0;
+  }
+
+  .swatchNameAndButtonsContainer {
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.6rem;
+    padding: 0 1.2rem 1.6rem 1.2rem;
+  }
+
+  .editableSwatchSetLabelInput {
+    flex: 1 1 100%;
+    min-width: 0;
+    font-size: 2.4rem;
+    margin: 1rem 0 0.4rem 0;
+  }
+
+  .swatchActionButton {
+    flex: 1 1 0;
+    min-width: 0;
+    height: auto;
+    margin-left: 0;
+    padding: 0.6rem 0.2rem;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0.4rem;
+  }
+
+  .swatchActionButton > svg {
+    height: 2.4rem;
+    margin-right: 0;
+  }
+
+  .swatchActionButton > span {
+    font-size: 1rem;
+    line-height: 1.2;
+    text-align: center;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .swatchNameAndButtonsContainer {
+    gap: 0.4rem;
+    padding: 0 0.8rem 1.6rem 0.8rem;
+  }
+
+  .swatchActionButton {
+    padding: 0.6rem 0;
+  }
+
+  .swatchActionButton > span {
+    font-size: 0.9rem;
+    letter-spacing: -0.02em;
+  }
+}

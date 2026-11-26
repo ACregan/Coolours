@@ -133,3 +133,16 @@ footer > div {
     text-align: center;
   }
 }
+
+/* Phones: smaller section headings, and nothing shrinks to fit the
+   screen height: the page scrolls */
+@media screen and (max-width: 600px) {
+  .swatchListContainer > footer {
+    flex-shrink: 0;
+  }
+
+  .swatchListContainer > h4 {
+    font-size: 2.8rem;
+    margin: 1.6rem 1.2rem 0.6rem 1.2rem;
+  }
+}

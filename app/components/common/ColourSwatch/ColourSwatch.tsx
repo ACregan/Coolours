@@ -86,10 +86,11 @@ const ColourSwatch: React.FC<ColourSwatchProps> = ({
         <SvgIcon name={SvgImageList.DragHandle} />
       </div>
 
-      <div>
+      <div className={styles.moveButtons}>
         <SwatchButton
           icon={SvgImageList.ArrowBack}
           label="LEFT"
+          mobileLabel="UP"
           onClick={() => {
             trackClientAnalyticsEvent("move_swatch_left_click");
             moveSwatch(index, "left");
@@ -101,6 +102,7 @@ const ColourSwatch: React.FC<ColourSwatchProps> = ({
         <SwatchButton
           icon={SvgImageList.ArrowForward}
           label="RIGHT"
+          mobileLabel="DOWN"
           onClick={() => {
             trackClientAnalyticsEvent("move_swatch_right_click");
             moveSwatch(index, "right");

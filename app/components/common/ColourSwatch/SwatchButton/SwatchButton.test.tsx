@@ -21,6 +21,8 @@ vi.mock("./SwatchButton.module.css", () => ({
     closerToBlack: "closerToBlack",
     leftAlignedLabel: "leftAlignedLabel",
     textLabel: "textLabel",
+    desktopLabel: "desktopLabel",
+    mobileLabel: "mobileLabel",
   },
 }));
 
@@ -142,5 +144,33 @@ describe("SwatchButton", () => {
     );
 
     expect(screen.getByRole("button")).not.toBeDisabled();
+  });
+
+  it("renders a phone label alongside the label when given one", () => {
+    render(
+      <SwatchButton
+        icon={SvgImageList.Plus}
+        label="LEFT"
+        mobileLabel="UP"
+        onClick={vi.fn()}
+        closerToWhite={true}
+      />,
+    );
+    // CSS shows one or the other by screen width
+    expect(screen.getByText("LEFT")).toHaveClass("desktopLabel");
+    expect(screen.getByText("UP")).toHaveClass("mobileLabel");
+  });
+
+  it("renders only the label when no phone label is given", () => {
+    render(
+      <SwatchButton
+        icon={SvgImageList.Plus}
+        label="COPY"
+        onClick={vi.fn()}
+        closerToWhite={true}
+      />,
+    );
+    expect(screen.getByText("COPY")).not.toHaveClass("desktopLabel");
+    expect(screen.queryByText("UP")).not.toBeInTheDocument();
   });
 });

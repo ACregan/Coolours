@@ -138,3 +138,11 @@
   margin-left: -5px;
   margin-bottom: -10px;
 }
+
+/* Touch: a tap leaves :hover stuck on, which would leave the tooltip up
+   (and the keyboard hints in them don't apply) */
+@media (hover: none) {
+  .tooltipElement {
+    display: none;
+  }
+}

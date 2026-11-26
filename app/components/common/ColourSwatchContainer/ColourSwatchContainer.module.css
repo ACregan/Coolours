@@ -10,3 +10,10 @@
   align-content: stretch;
   align-items: stretch;
 }
+
+/* Phones: one colour per row */
+@media screen and (max-width: 600px) {
+  .swatchesContainer {
+    flex-direction: column;
+  }
+}

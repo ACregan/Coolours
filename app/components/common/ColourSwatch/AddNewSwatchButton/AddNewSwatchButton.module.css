@@ -44,3 +44,39 @@
 .hoverCaptureContainer:hover > .addButton {
   opacity: 1;
 }
+
+/* Touch: there is no hover to reveal the add buttons, so always show them */
+@media (hover: none) {
+  .addButton {
+    opacity: 1;
+  }
+}
+
+/* Phones: the swatches are rows, so the add buttons sit on the edge between
+   two rows instead of between two columns */
+@media screen and (max-width: 600px) {
+  .hoverCaptureContainer {
+    top: auto;
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    width: auto;
+    height: auto;
+  }
+
+  .addBefore {
+    top: 0;
+    transform: translate(-50%, -50%);
+  }
+
+  .addAfter {
+    bottom: 0;
+    transform: translate(-50%, 50%);
+  }
+
+  .addButton {
+    width: 2.8rem;
+    height: 2.8rem;
+    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 1);
+  }
+}

@@ -96,3 +96,24 @@
   flex-direction: row;
   z-index: 50;
 }
+
+/* Phones: a shorter header with a smaller logo, so the logo and the
+   buttons fit side by side down to a 320px screen */
+@media screen and (max-width: 600px) {
+  .coreLayout_container > header {
+    min-height: 6rem;
+    flex-basis: 6rem;
+    padding: 0 0.8rem;
+    gap: 0.8rem;
+  }
+
+  .coreLayout_container > header > svg {
+    height: 3.2rem;
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .headerButtonContainer {
+    flex: 0 0 auto;
+  }
+}

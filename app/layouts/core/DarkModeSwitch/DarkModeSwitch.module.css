@@ -48,3 +48,26 @@
 .darkModeSwitchContainer.darkMode_off > .darkModeSwitch {
   transform: translateX(0);
 }
+
+/* Phones: match the shorter header buttons */
+@media screen and (max-width: 600px) {
+  .darkModeSwitchContainer {
+    height: 3.6rem;
+    width: 6.4rem;
+    margin-left: 0.8rem;
+  }
+
+  .darkModeSwitchContainer svg {
+    height: 2.4rem;
+  }
+
+  .darkModeSwitch {
+    height: 2.4rem;
+    width: 2.4rem;
+    border-radius: 1.2rem;
+  }
+
+  .darkModeSwitchContainer.darkMode_on > .darkModeSwitch {
+    transform: translateX(2.8rem);
+  }
+}

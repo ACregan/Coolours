@@ -5,6 +5,8 @@ import styles from "./SwatchButton.module.css";
 type SwatchButtonsProps = {
   icon: SvgImageListTypes;
   label: string;
+  /** Replaces the label on phones, where the swatches stack as rows */
+  mobileLabel?: string;
   onClick: () => void;
   labelAlignment?: "left" | "right";
   closerToWhite: boolean;
@@ -14,6 +16,7 @@ type SwatchButtonsProps = {
 const SwatchButton: React.FC<SwatchButtonsProps> = ({
   icon,
   label,
+  mobileLabel,
   onClick,
   labelAlignment = "right",
   closerToWhite,
@@ -26,7 +29,14 @@ const SwatchButton: React.FC<SwatchButtonsProps> = ({
       disabled={disabled}
     >
       <SvgIcon name={icon} />
-      <p className={styles.textLabel}>{label}</p>
+      <p className={styles.textLabel}>
+        <span className={mobileLabel ? styles.desktopLabel : undefined}>
+          {label}
+        </span>
+        {mobileLabel ? (
+          <span className={styles.mobileLabel}>{mobileLabel}</span>
+        ) : null}
+      </p>
     </button>
   );
 };
